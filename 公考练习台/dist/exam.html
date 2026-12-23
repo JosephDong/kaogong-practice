@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>公考整卷练习台</title>
+  <link rel="stylesheet" href="./exam.css">
+  <script type="module" src="./exam.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./exam.html">公考练习台</a>
+      <nav aria-label="工作区">
+        <button data-view="exam" aria-current="page" type="button">整卷作答</button>
+        <button data-view="history" type="button">练习记录</button>
+        <button data-view="knowledge" type="button">知识缺口</button>
+      </nav>
+      <span class="source-state" id="source-state" role="status">连接题库中</span>
+    </div>
+  </header>
+  <main id="content" class="layout">
+    <section id="exam-view">
+      <section class="selector" aria-labelledby="selector-title">
+        <div class="selector-heading">
+          <h1 id="selector-title">行测整卷</h1>
+          <a href="https://github.com/ProfessorZhi/gwy-zhenti" target="_blank" rel="noopener noreferrer">WenHi Huang 题库 ↗</a>
+        </div>
+        <form id="filters" class="filters">
+          <label>考试地区<select id="region" disabled><option>正在读取</option></select></label>
+          <label>年份<select id="year" disabled><option>正在读取</option></select></label>
+          <label>试卷<select id="variant" disabled><option>正在读取</option></select></label>
+          <button class="primary" id="load-paper" disabled>打开试卷</button>
+        </form>
+        <p id="notice" class="notice" role="status"></p>
+        <button id="retry" class="secondary" type="button" hidden>重连题库</button>
+      </section>
+      <section id="session" hidden aria-labelledby="paper-title">
+        <div class="paper-heading">
+          <div>
+            <h2 id="paper-title" tabindex="-1"></h2>
+            <p id="paper-meta" class="subtle"></p>
+          </div>
+          <a id="paper-source" target="_blank" rel="noopener noreferrer">查看来源试卷 ↗</a>
+        </div>
+        <section id="report" class="report" aria-labelledby="report-title" hidden></section>
+        <div class="workbench">
+          <aside class="answer-card" aria-label="答题卡">
+            <div class="answer-card-top">
+              <h3>答题卡</h3>
+              <p id="answered" class="subtle" aria-live="polite"></p>
+            </div>
+            <div id="answer-grid" class="answer-grid"></div>
+            <div class="answer-card-actions" id="paper-actions">
+              <button id="bulk-open" class="secondary" type="button">批量录入答案</button>
+              <button id="save-progress" class="secondary" type="button">保存进度</button>
+              <button id="submit-paper" class="primary" type="button">交卷并判分</button>
+            </div>
+            <div class="answer-card-actions" id="review-actions" hidden>
+              <label class="toggle"><input type="checkbox" id="only-issues"> 只看错题、漏题和待核题</label>
+              <label class="toggle"><input type="checkbox" id="only-guessed"> 只看蒙题</label>
+              <button id="new-attempt" class="secondary" type="button">本卷记录与重做</button>
+            </div>
+            <p class="subtle action-status" id="paper-status" role="status"></p>
+          </aside>
+          <div id="questions" class="questions" aria-label="整卷题目"></div>
+        </div>
+      </section>
+    </section>
+    <section id="history-view" class="panel" aria-labelledby="history-title" hidden>
+      <h1 id="history-title">练习记录</h1>
+      <p id="history-status" class="subtle" role="status"></p>
+      <div id="history-list"></div>
+    </section>
+    <section id="knowledge-view" class="panel" aria-labelledby="knowledge-title" hidden>
+      <h1 id="knowledge-title">知识缺口</h1>
+      <p class="subtle">题后反思保存在练习记录。请在 Codex 输入 <code>$kaogong-review 分析我的公考错题</code>，更新这里的知识卡。</p>
+      <p id="knowledge-status" class="subtle" role="status"></p>
+      <div id="knowledge-list"></div>
+    </section>
+  </main>
+  <dialog id="paper-options" aria-labelledby="paper-options-title" aria-describedby="paper-options-summary">
+    <section class="paper-options-body">
+      <header class="paper-options-header">
+        <h2 id="paper-options-title" tabindex="-1"></h2>
+        <p id="paper-options-summary" class="subtle"></p>
+      </header>
+      <div id="paper-attempts" class="paper-attempts"></div>
+      <div class="dialog-actions paper-options-actions">
+        <button id="paper-options-cancel" class="secondary" type="button">返回</button>
+        <button id="paper-resume" class="primary" type="button" hidden>继续未交卷作答</button>
+        <button id="paper-retry" class="primary" type="button">重新做一遍</button>
+      </div>
+    </section>
+  </dialog>
+  <dialog id="bulk" aria-labelledby="bulk-title">
+    <form id="bulk-form">
+      <header class="bulk-header">
+        <h2 id="bulk-title">每 5 题录入一组</h2>
+        <p id="bulk-help" class="subtle">单选直接连输字母，例如 ABCDA。按回车切换下一组。组内跳题用 - 占位，组尾未答可省略。</p>
+        <p id="bulk-multi-help" class="subtle" hidden>标有「含不定项」的组用空格分题，同一题的多选字母连写，例如 A BD C。</p>
+      </header>
+      <div id="bulk-groups" class="bulk-groups" aria-label="按题号分组的答案串"></div>
+      <div class="dialog-actions bulk-footer">
+        <button id="bulk-cancel" class="secondary" type="button">取消</button>
+        <button id="bulk-apply" class="primary" type="submit">填入答题卡</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">交卷并判分</h2>
+      <p id="confirm-copy"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">继续作答</button>
+        <button value="submit" class="primary">确认交卷</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

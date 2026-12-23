@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+公考练习台/.openai/
+.release/

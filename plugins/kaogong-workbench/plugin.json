@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kaogong-workbench",
+  "version": "1.1.1",
+  "description": "手动打开公考整卷答题界面，从本地练习记录复盘错因并更新知识档案。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "公考答题与复盘",
+        "shortDescription": "行测整卷、分项判分和知识缺口复盘",
+        "defaultPrompt": ["打开公考练习台", "分析我的公考错题"]
+      }
+    }
+  }
+}
