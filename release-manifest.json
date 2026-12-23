@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": {
     ".agents/plugins/marketplace.json": "5e8ff6e71631ea7ef07e5256c064ebcb65c8d29d3a198a6ca210fd6c2e7a1d3c",
     ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
@@ -16,7 +16,7 @@
     "start.py": "9e67348bc5babe3ae6ca0200332ade4d694b896589b2e589f003ae5b618b279a",
     "公考练习台/dist/app.mjs": "f8ba3024e8f886bc4dbe1912c08fbb49b2c74d7f019a1f2997545a03a1e20133",
     "公考练习台/dist/bank-extension.mjs": "d5c4a4366110a3c29579506d3fd7dd069af461505d1c0331738137aa5baeb895",
-    "公考练习台/dist/bank-supplements.json": "a27102315aa788ff1469f22ca0ae321cdfbc491b4cc4a74c00ed721af22d2ea6",
+    "公考练习台/dist/bank-supplements.json": "0af53c82cae6b88fd2a3076b1442a9d3cbc480c4fe27c2529b21b40b9f31d65e",
     "公考练习台/dist/bank.mjs": "2d15828735c7758672a353815d25e01d6c2988241ee4a8e66ca4cd9d7823cb7f",
     "公考练习台/dist/exam-grade.mjs": "caf86e49514933ea1ae498b1c43cab2a177cbba608dec611921affb8eb3b73ae",
     "公考练习台/dist/exam-progress.mjs": "7e5667982f1193afbdf31174cc5fae7060afbfc5822796b514c8364d468cc2e1",
@@ -26,7 +26,7 @@
     "公考练习台/dist/exam.mjs": "076974f61f6295ccca493984b5f6196e14887246144dba9bb9383d61a3b8f8e8",
     "公考练习台/dist/index.html": "a6481819aad60b1b811af67cb16c737eb82d10c5fccbb565d6db1215c841ead2",
     "公考练习台/dist/render.mjs": "b0c35fa0409e25d7e261ecf3d558ccdac14c2125d2f753456b16d3b9829c91bf",
-    "公考练习台/dist/scoring-profiles.json": "c38f12b54dc1ebcc05c36d9dcf23b746e6927fa63963fce443a7b69f05a746cc",
+    "公考练习台/dist/scoring-profiles.json": "19ef5a38bc15cf35ee625720769e5501ef3395d0e5601a8d8054eef776f053de",
     "公考练习台/dist/styles.css": "1d3b9a1f679230c943b434bcfc13757153e7edb7a4b41b4986ec6b4e60b7b86b",
     "公考练习台/install-startup.ps1": "b3eab7b8598ed648401a70f41648135d9b29859b3af714eb0f5a894b5dd00fd6",
     "公考练习台/open-exam.ps1": "c079697901c46741e334fb56e0f1b604fc26a9972b851402f9b9aa6eed8c63e9",
